@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ALL: configure",
+      "type": "shell",
+      "command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release",
+      "problemMatcher": []
+    },
+    {
+      "label": "ALL: build",
+      "type": "shell",
+      "command": "cmake --build build --parallel",
+      "dependsOn": "ALL: configure",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "ALL: test",
+      "type": "shell",
+      "command": "ctest --test-dir build --output-on-failure",
+      "dependsOn": "ALL: build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ALL: Studio GUI",
+      "type": "shell",
+      "command": "./all-studio",
+      "dependsOn": "ALL: build",
+      "problemMatcher": []
+    }
+  ]
+}

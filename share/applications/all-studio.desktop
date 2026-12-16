@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=ALL Studio
+GenericName=x86-64 Assembly IDE
+Comment=Editor and toolchain for the ALL Assembly Language Laboratory
+Exec=all-studio
+TryExec=all-studio
+Icon=all-studio
+Terminal=false
+StartupNotify=true
+Categories=Development;IDE;Utility;
+Keywords=assembly;assembler;ELF;x86-64;linker;loader;

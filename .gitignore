@@ -1,0 +1,16 @@
+/build/
+/build-*/
+/dist/
+*.o
+*.a
+*.so
+*.out
+*.elf
+*.tmp.*
+core
+core.*
+*.plist
+
+/artifacts/
+__pycache__/
+*.pyc

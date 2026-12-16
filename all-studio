@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -f "$SCRIPT_DIR/gui/all_studio.py" ]; then
+    GUI="$SCRIPT_DIR/gui/all_studio.py"
+    PROJECT_ROOT="$SCRIPT_DIR"
+elif [ -f "$SCRIPT_DIR/../share/all/gui/all_studio.py" ]; then
+    GUI="$SCRIPT_DIR/../share/all/gui/all_studio.py"
+    PROJECT_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
+else
+    echo "all-studio: impossibile trovare gui/all_studio.py" >&2
+    exit 1
+fi
+exec python3 "$GUI" --project-root "$PROJECT_ROOT" "$@"
